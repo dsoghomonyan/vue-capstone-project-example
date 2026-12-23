@@ -1,75 +1,44 @@
-# Nuxt UI Starter
+# Rick and Morty Characters
 
-Look at [Nuxt docs](https://nuxt.com/docs/getting-started/introduction) and [Nuxt UI docs](https://ui.nuxt.com) to learn more.
+A single-page app that shows characters from the [Rick and Morty API](https://rickandmortyapi.com/documentation).
+Built with Nuxt 3, Nuxt UI, Pinia and TypeScript.
 
-## Setup
+## Pages
 
-Make sure to install the dependencies:
+| URL               | What it shows                                                     |
+| ----------------- | ----------------------------------------------------------------- |
+| `/`               | Character cards with a species filter, name search and pagination |
+| `/characters/:id` | One character with the last known location and first episode      |
+| `/favourites`     | Cards saved in Local Storage, or "no cards"                       |
+
+## Run it
 
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
+npm run dev        # http://localhost:4000
+npm test
+npm run lint
+npm run typecheck
+npm run generate   # static files in .output/public
 ```
 
-## Development Server
+## Structure
 
-Start the development server on `http://localhost:3000`:
+- `app/stores` – Pinia stores: the current character list and the favourites
+- `app/composables` – business logic used by the pages and components
+- `app/utils` – API requests, types and constants
+- `app/components`, `app/pages` – UI
+- `tests` – unit tests and tests of the whole app
 
-```bash
-# npm
-npm run dev
+## Good to know
 
-# pnpm
-pnpm run dev
+- The filters and page number are kept in the URL, so a refresh, the Back button and shared links all work.
+- The API limits the number of requests, and flipping through pages quickly can reach that limit.
+  Failed requests and images are retried automatically with growing delays.
+- The API matches species by part of the word, so "Human" also returns "Humanoid" characters.
+- The API cannot list species, so the filter options are defined in `app/utils/constants.ts`.
 
-# yarn
-yarn dev
+## Deploy
 
-# bun
-bun run dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm run build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm run preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Run `npm run generate` and publish `.output/public` to any static host. All URLs must fall back
+to `index.html`; `public/_redirects` already does this for Netlify.
